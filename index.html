@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03090c">
+  <meta name="description" content="Watch a hypersphere pass through 3D space and a sphere pass through a 2D plane.">
+  <title>4D → 3D · 3D → 2D</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="lab.css?v=ascii">
+  <script type="module" src="lab.js?v=ascii"></script>
+</head>
+<body>
+  <nav aria-label="Perspective">
+    <button data-view="4D" aria-pressed="true">4D</button>
+    <button data-view="3D" aria-pressed="false">3D</button>
+  </nav>
+  <main aria-label="Simulation">
+    <section aria-labelledby="sourceLabel">
+      <canvas id="world" tabindex="0" aria-label="A hypersphere passing through XYZ space"
+              aria-description="Drag or use arrow keys to orbit. Hold Shift to pan."></canvas>
+      <h2 id="sourceLabel">4D</h2>
+    </section>
+    <section aria-labelledby="observer">
+      <canvas id="result" tabindex="0" aria-label="The sphere visible in 3D"></canvas>
+      <h2 id="observer">3D</h2>
+    </section>
+  </main>
+  <footer>
+    <div class="readings">
+      <div>Section <span class="value"><span id="position">1</span> / <span id="count"></span></span></div>
+      <div><span id="quantity">Volume</span> <span id="size" class="value"></span></div>
+      <div class="value" role="timer" aria-label="Time in pass"><span id="elapsed">0.00</span> / <span id="length">12</span> s</div>
+      <button id="playback">
+        <span aria-hidden="true" id="icon">||</span>
+        <span id="action">Pause</span>
+      </button>
+    </div>
+  </footer>
+</body>
+</html>
